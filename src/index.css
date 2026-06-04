@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #1a1a2e;
+  }
+}
+
+@layer utilities {
+  .board-cell-light {
+    background: #fff8e7;
+  }
+  .board-cell-dark {
+    background: #f4d03f;
+  }
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  }
+  .board-shadow {
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+}
+
+.dice-rolling {
+  animation: diceSpin 0.6s ease-in-out;
+}
+
+.token-active {
+  animation: tokenBounce 0.8s ease-in-out infinite;
+}
+
+/* Snake path line */
+.snake-path {
+  stroke-dasharray: 8 4;
+  stroke-dashoffset: 0;
+  animation: dash 1s linear infinite;
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -12; }
+}
+
+/* Ladder stripes */
+.ladder-stripe {
+  background: repeating-linear-gradient(
+    45deg,
+    #27AE60,
+    #27AE60 4px,
+    #2ECC71 4px,
+    #2ECC71 8px
+  );
+}
+
+/* Winner confetti burst */
+.winner-bg {
+  background: radial-gradient(ellipse at center, #6C5CE7 0%, #1a1a2e 70%);
+}
+
+/* Cell number positioning */
+.cell-number {
+  font-size: 0.55rem;
+  line-height: 1;
+  opacity: 0.6;
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .cell-number {
+    font-size: 0.65rem;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1a1a2e; }
+::-webkit-scrollbar-thumb { background: #6C5CE7; border-radius: 3px; }
